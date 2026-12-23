@@ -2,22 +2,24 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="Fit local code and notes into a review packet. Rank files by question, skip duplicates and inspect exact bytes before sharing.">
-  <link rel="canonical" href="https://elliottbarnes.github.io/context-press/">
+  <link rel="canonical" href="https://elliottbarnes.ca/context-press/">
   <title>Context Press · Elliott Barnes</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="site.css">
   <script type="module" src="app.js"></script>
+  <script type="module" src="lab.js"></script>
 </head>
 <body>
 <a class="skip" href="#workbench">Skip to packet builder</a>
 <header>
   <a class="home" href="https://elliottbarnes.ca/#context-press"><span>EB</span> Portfolio</a>
   <nav aria-label="Project">
+    <a href="#lab">Lab</a>
     <a href="#guide">Guide</a>
     <a href="https://github.com/elliottbarnes/context-press">Source ↗</a>
     <button id="theme" aria-label="Toggle light or dark appearance" title="Toggle appearance"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="currentColor" d="M12 3a9 9 0 0 1 0 18z"/></svg></button>
@@ -111,6 +113,25 @@
       <p class="tip"><span aria-hidden="true">✳</span> Auto-fit ranks whole files by your question, then size. Check a file yourself to switch to manual selection.</p>
     </section>
   </div>
+  <section id="lab" aria-labelledby="lab-title">
+    <div>
+      <p class="kicker">Newfoundland sample lab</p>
+      <h2 id="lab-title">How much context is enough?</h2>
+      <p>Try two fictional projects, a ferry board and a St. John’s night market. Choose a budget that keeps both the code and the test.</p>
+    </div>
+    <div class="lab-input">
+      <label for="preset">Sample budget</label>
+      <select id="preset">
+        <option value="160">160 tokens</option>
+        <option value="300" selected>300 tokens</option>
+        <option value="500">500 tokens</option>
+      </select>
+      <button class="primary" id="compare">Compare samples</button>
+    </div>
+    <p class="lab-note">Only the public sample names and this preset go to the host. Your files, question, counts and budget stay in the builder.</p>
+    <p role="status" id="lab-status"></p>
+    <div id="results"></div>
+  </section>
   <details id="guide">
     <summary>What stays out of the packet?</summary>
     <p>Choose UTF-8 code or Markdown and text files. For a small section of a large file, paste just that snippet. Each tab accepts 100 entries, up to 256 KiB each and 3 MiB of readable input in total. Rejected entries still occupy a slot. Clear all to start fresh.</p>
@@ -118,7 +139,7 @@
     <p>Source bytes include readable duplicates and unselected text. Packet bytes include the question, a brief instruction and whole selected files with their labels. Paths above selected files are omitted. An edited question can change file order. Auto-fit takes the highest ranked files that fit, skipping larger ones as needed. The example starts at 300 estimated tokens. Your own files start at 4,000 unless you set a different budget.</p>
   </details>
 </main>
-<footer><span>Context Press</span><span>Local processing · No model calls</span></footer>
+<footer><span>Context Press</span><span>Local builder · No model calls</span></footer>
 <dialog id="paste" aria-labelledby="paste-title">
   <div class="titlebar"><h2 id="paste-title">Paste a snippet</h2><button class="minor" id="cancel">Cancel</button></div>
   <label for="snippet">Use a short, redacted excerpt.</label>

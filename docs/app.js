@@ -1,58 +1,10 @@
+import { ferry } from './samples.js'
 import { build, inspect, MAX, readBatch } from './press.js'
 
 const $ = id => document.getElementById(id)
 const format = n => n.toLocaleString('en-US')
 const file = (name, text) => new File([text], name, { type: 'text/plain' })
-const sampleQuestion = 'Why does the ferry board miss the last departure? Check the schedule and its tests.'
-const schedule = `// Find the next ferry departing at or after now.
-// Times are minutes after local midnight.
-export function nextFerry(schedule, now) {
-  const index = schedule.findIndex(time => time > now)
-  if (index < 0) return null
-  return schedule[index]
-}
-
-export function boardRow(schedule, now) {
-  const time = nextFerry(schedule, now)
-  return time === null ? 'Service ended' : time - now + ' min'
-}`
-const examples = [
-  ['schedule.js', schedule],
-  ['schedule.test.js', `import { strict as assert } from 'node:assert'
-import { nextFerry, boardRow } from './schedule.js'
-
-const sailings = [480, 570, 660, 750, 840, 930]
-assert.equal(nextFerry(sailings, 470), 480)
-assert.equal(nextFerry(sailings, 929), 930)
-assert.equal(boardRow(sailings, 930), '0 min')
-assert.equal(boardRow(sailings, 931), 'Service ended')`],
-  ['theme.css', `/* Contrast and type for the terminal display */
-:root {
-  color-scheme: dark;
-  --panel: #01353a;
-  --paper: #fffdf0;
-  --highlight: #ff795c;
-}
-body {
-  margin: 0;
-  font-family: system-ui, sans-serif;
-  color: var(--paper);
-  background: var(--panel);
-}
-main {
-  display: grid;
-  place-items: center;
-  min-height: 100vh;
-  font-variant-numeric: tabular-nums;
-}
-@media (prefers-reduced-motion: reduce) {
-  main * { animation: none }
-}`],
-  ['old-schedule.js', schedule],
-  ['departures.json', JSON.stringify(Array.from({length: 8}, (_, day) => ({
-    day: day + 1, route: 'Harbour Loop', sailings: [480, 570, 660, 750, 840, 930]
-  })), null, 2)]
-]
+const { question: sampleQuestion, files: examples } = ferry
 
 let entries = [], manual = null, packet, example = false, ignored = 0, serial = 0, generation = 0
 let busy = false, budgetEdited = false, exportedURL
